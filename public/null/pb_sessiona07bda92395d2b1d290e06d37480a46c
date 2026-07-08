@@ -1,0 +1,1 @@
+__ci_last_regenerate|i:1783065327;_ci_previous_url|s:37:"http://localhost:8080/admin/customers";admin_id|s:1:"3";admin_username|s:5:"staff";admin_name|s:11:"Court Staff";admin_role|s:5:"staff";admin_can_override|b:0;isAdminLoggedIn|b:1;error|s:47:"You do not have permission to access that page.";__ci_vars|a:1:{s:5:"error";s:3:"new";}

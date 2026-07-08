@@ -1,0 +1,945 @@
+# Pickleball Court Booking System - Software Requirement Specification (SRS)
+
+## 1. Project Overview
+
+### Project Name
+
+**Pickleball Court Booking System**
+
+### Objective
+
+Develop a modern web-based booking system for pickleball courts that allows customers to quickly reserve courts without creating an account while providing managers with a comprehensive administration portal.
+
+The system should prioritize:
+
+* Fast booking experience
+* Prevent double booking
+* Easy court management
+* Mobile-friendly UI
+* High performance
+* Future extensibility
+
+---
+
+# 2. Technology Stack
+
+## Backend
+
+* PHP 8.3+
+* CodeIgniter 4
+* MySQL 8
+* MVC Architecture
+* Service Layer Pattern
+* Repository Pattern
+* RESTful API
+
+## Frontend
+
+* Bootstrap 5
+* jQuery
+* AJAX
+* DataTables
+* Select2
+* FullCalendar
+
+## Other
+
+* Composer
+* Dotenv
+* Session Authentication
+* CSRF Protection
+* Image Upload
+* Email Notification (Future)
+
+---
+
+# 3. User Roles
+
+## 3.1 Manager
+
+Manager has full access to the Admin Portal.
+
+Permissions:
+
+* Login
+* Dashboard
+* Court Management
+* Court Images
+* Pricing Management
+* Booking Management
+* Booking Calendar
+* Customer Management
+* Court Blocking
+* Reports
+* System Settings
+
+---
+
+## 3.2 Guest Customer
+
+Customers **DO NOT NEED TO REGISTER OR LOGIN**.
+
+Customers can:
+
+* Browse courts
+* View prices
+* Check available time slots
+* Book courts
+* Cancel bookings (using Booking Number + Phone Number)
+* Search booking status
+
+The only required information:
+
+* Full Name
+* Phone Number
+
+Optional:
+
+* Email
+* Notes
+
+Phone number is used as the customer identifier.
+
+---
+
+# 4. Main Features
+
+---
+
+# Module 1 - Admin Authentication
+
+Manager Login
+
+Forgot Password
+
+Logout
+
+Change Password
+
+Session Timeout
+
+Role Validation
+
+---
+
+# Module 2 - Dashboard
+
+Dashboard displays:
+
+* Today's bookings
+* Today's revenue
+* Monthly revenue
+* Total bookings
+* Total courts
+* Available courts
+* Occupied courts
+* Upcoming bookings
+* Popular courts
+* Peak booking hours
+
+Charts:
+
+* Daily Revenue
+* Monthly Revenue
+* Court Utilization
+* Booking Trend
+
+---
+
+# Module 3 - Court Management
+
+CRUD Courts
+
+Each court contains:
+
+* Court Name
+* Court Number
+* Description
+* Indoor / Outdoor
+* Status
+
+  * Active
+  * Maintenance
+  * Disabled
+* Maximum Players
+* Amenities
+* Multiple Images
+* Display Order
+
+Amenities:
+
+* Parking
+* Toilet
+* Shower
+* Air Conditioner
+* Drinking Water
+* Locker
+
+---
+
+# Module 4 - Pricing Management
+
+Flexible Pricing Rules
+
+Support:
+
+Weekday Price
+
+Weekend Price
+
+Holiday Price
+
+Peak Hour Price
+
+Off-Peak Price
+
+Custom Date Pricing
+
+Example:
+
+Monday-Friday
+
+06:00-17:00
+
+150,000 VND/hour
+
+17:00-22:00
+
+250,000 VND/hour
+
+Saturday-Sunday
+
+300,000 VND/hour
+
+Price Rule contains:
+
+* Court
+* Start Time
+* End Time
+* Price
+* Effective Date
+* Expiration Date
+
+---
+
+# Module 5 - Booking System
+
+Guest Booking Flow
+
+1. Select Date
+
+2. Select Court
+
+3. View Available Time Slots
+
+4. Select Time
+
+5. Enter:
+
+* Name
+* Phone Number
+* Email (optional)
+* Notes (optional)
+
+6. Review Booking
+
+7. Confirm
+
+8. Booking Success
+
+Generate Booking Number
+
+Example
+
+PB20260703-00001
+
+---
+
+Booking Status
+
+Pending
+
+Confirmed
+
+Checked In
+
+Completed
+
+Cancelled
+
+Expired
+
+---
+
+Manager can
+
+* Create Booking
+* Edit Booking
+* Cancel Booking
+* Check-in Customer
+* Check-out Customer
+* Override Conflict (Permission Required)
+
+---
+
+# Module 6 - Court Availability
+
+Customer can:
+
+* Select Date
+* View All Courts
+* View Available Time Slots
+* View Occupied Time Slots
+* View Price
+
+Available slots should update using AJAX without refreshing the page.
+
+---
+
+# Module 7 - Booking Calendar
+
+Calendar Views:
+
+* Day
+* Week
+* Month
+
+Display:
+
+Green = Available
+
+Red = Booked
+
+Gray = Maintenance
+
+Orange = Pending
+
+Click booking to view details.
+
+---
+
+# Module 8 - Recurring Booking
+
+Support recurring booking.
+
+Example:
+
+Every Thursday
+
+19:00 - 20:00
+
+Until 31 July
+
+Supported:
+
+* Daily
+* Weekly
+* Monthly
+
+System validates every occurrence.
+
+If conflicts exist:
+
+Display all conflicts.
+
+Allow Manager to:
+
+* Skip conflicting dates
+* Edit one occurrence
+* Edit all occurrences
+
+Guest customers cannot create recurring bookings (optional, configurable).
+
+---
+
+# Module 9 - Concurrency Protection (Critical)
+
+This is the most important module.
+
+Requirements:
+
+When Customer A selects:
+
+Court A
+
+Thursday
+
+19:00-20:00
+
+System creates a temporary booking lock.
+
+Lock Duration:
+
+5 minutes
+
+During lock period:
+
+Other customers cannot reserve the same slot.
+
+If booking is not confirmed:
+
+Lock expires automatically.
+
+Use:
+
+* Database Transactions
+* Row-level locking (`SELECT ... FOR UPDATE` where applicable)
+* Atomic operations
+
+System must guarantee:
+
+NO DOUBLE BOOKING under any circumstance.
+
+---
+
+# Module 10 - Court Blocking
+
+Manager can block courts.
+
+Reasons:
+
+* Maintenance
+* Tournament
+* Private Event
+* Cleaning
+
+Blocked slots are unavailable for booking.
+
+---
+
+# Module 11 - Customer Management
+
+Customer account is NOT required.
+
+Customers are automatically created using phone number.
+
+Customer Information:
+
+* Name
+* Phone
+* Email
+* Notes
+
+Manager can:
+
+* Search customers
+* View booking history
+* View total spending
+* Add notes
+* Blacklist customer
+
+---
+
+# Module 12 - Booking Lookup
+
+Guest customers can search bookings using:
+
+Booking Number
+
+AND
+
+Phone Number
+
+Display:
+
+* Court
+* Date
+* Time
+* Status
+
+---
+
+# Module 13 - Booking Cancellation
+
+Guest customers can cancel booking using:
+
+Booking Number
+
+Phone Number
+
+Cancellation allowed only before configurable cutoff time (e.g., 2 hours before booking).
+
+---
+
+# Module 14 - Reports
+
+Revenue
+
+Daily
+
+Weekly
+
+Monthly
+
+Yearly
+
+Booking Statistics
+
+Court Utilization
+
+Top Customers
+
+Peak Hours
+
+Cancellation Rate
+
+Export:
+
+Excel
+
+CSV
+
+PDF
+
+---
+
+# Module 15 - Promotions (Future Ready)
+
+Support:
+
+Coupon
+
+Discount %
+
+Fixed Amount
+
+Usage Limit
+
+Expiration Date
+
+Applicable Courts
+
+---
+
+# Module 16 - System Settings
+
+Configurable:
+
+Opening Hours
+
+Booking Interval (30 min / 60 min)
+
+Minimum Booking Duration
+
+Maximum Booking Duration
+
+Advance Booking Days
+
+Cancellation Policy
+
+Currency
+
+Company Information
+
+Business Hours
+
+---
+
+# 5. Database Design
+
+## Admins
+
+```
+id
+
+username
+
+password
+
+name
+
+role
+
+status
+
+created_at
+
+updated_at
+```
+
+---
+
+## Customers
+
+```
+id
+
+name
+
+phone (UNIQUE)
+
+email
+
+notes
+
+created_at
+
+updated_at
+```
+
+---
+
+## Courts
+
+```
+id
+
+name
+
+description
+
+court_number
+
+type
+
+status
+
+capacity
+
+display_order
+
+created_at
+
+updated_at
+```
+
+---
+
+## Court Images
+
+```
+id
+
+court_id
+
+image_url
+
+sort_order
+```
+
+---
+
+## Pricing Rules
+
+```
+id
+
+court_id
+
+day_type
+
+start_time
+
+end_time
+
+price
+
+effective_date
+
+expiration_date
+```
+
+---
+
+## Bookings
+
+```
+id
+
+booking_no
+
+customer_id
+
+court_id
+
+booking_date
+
+start_time
+
+end_time
+
+duration
+
+price
+
+discount
+
+total
+
+status
+
+created_at
+
+updated_at
+```
+
+---
+
+## Booking Locks
+
+```
+id
+
+court_id
+
+booking_date
+
+start_time
+
+end_time
+
+locked_by_phone
+
+expired_at
+```
+
+---
+
+## Maintenance
+
+```
+id
+
+court_id
+
+booking_date
+
+start_time
+
+end_time
+
+reason
+```
+
+---
+
+# 6. API
+
+```
+GET /api/courts
+
+GET /api/courts/{id}
+
+GET /api/availability
+
+POST /api/booking
+
+PUT /api/booking/{id}
+
+DELETE /api/booking/{id}
+
+GET /api/booking/search
+
+POST /api/admin/login
+
+GET /api/dashboard
+```
+
+---
+
+# 7. Validation Rules
+
+Booking Date cannot be in the past.
+
+End Time must be greater than Start Time.
+
+Booking must not overlap.
+
+Court must not be under maintenance.
+
+Phone Number is required.
+
+Customer Name is required.
+
+Price is calculated only on server side.
+
+Booking Number must be unique.
+
+Duplicate booking is not allowed.
+
+Recurring bookings validate every occurrence.
+
+---
+
+# 8. Security
+
+CSRF Protection
+
+XSS Protection
+
+Prepared Statements
+
+Password Hashing
+
+Role Middleware
+
+Session Expiration
+
+Secure File Upload
+
+Audit Log
+
+HTTPS Ready
+
+Rate Limiting for Login
+
+---
+
+# 9. UI Requirements
+
+Responsive Design
+
+Desktop
+
+Tablet
+
+Mobile
+
+Bootstrap 5
+
+Modern Sports Theme
+
+Primary Colors:
+
+* Green
+* Blue
+* White
+
+Frontend pages:
+
+* Home
+* Court Listing
+* Court Detail
+* Booking Page
+* Booking Lookup
+* Contact
+* About
+
+Admin pages:
+
+* Dashboard
+* Courts
+* Pricing
+* Bookings
+* Calendar
+* Customers
+* Reports
+* Settings
+
+---
+
+# 10. Performance
+
+Booking search < 1 second
+
+Dashboard < 2 seconds
+
+Support at least 100 concurrent users
+
+Lazy Load Images
+
+AJAX Loading
+
+Pagination
+
+Database Indexing
+
+---
+
+# 11. Business Rules
+
+1. Customers do not need to register or login.
+2. Phone number uniquely identifies a customer.
+3. If the phone number already exists, reuse the existing customer record.
+4. Every booking generates a unique Booking Number.
+5. No overlapping bookings are allowed.
+6. Temporary booking locks expire automatically after 5 minutes.
+7. Court maintenance overrides all bookings.
+8. Managers can override booking conflicts if authorized.
+9. All pricing is calculated server-side.
+10. Cancellation is only allowed before the configured cutoff time.
+11. Every admin action is logged in an audit log.
+12. Uploaded images are automatically resized and optimized.
+13. Managers can create bookings for walk-in or phone-call customers.
+14. The system must never allow double booking, even under concurrent requests.
+
+---
+
+# 12. Future Enhancements
+
+* VNPay Integration
+* MoMo Integration
+* Stripe Integration
+* QR Payment
+* SMS Notification
+* Email Notification
+* Loyalty Points
+* Membership Levels
+* Tournament Management
+* Equipment Rental
+* Coach Booking
+* Food & Beverage Ordering
+* QR Check-in
+* Progressive Web App (PWA)
+* Mobile App (Flutter/React Native)
+* AI-based Dynamic Pricing
+* AI Booking Analytics
+
+---
+
+# 13. Coding Standards & Architecture (Important for Claude Code)
+
+## Architecture
+
+* Strict MVC using CodeIgniter 4.
+* Separate Controllers, Services, Repositories, Models, and Views.
+* Keep Controllers thin; business logic belongs in Services.
+* Use Repository Pattern for database access.
+* Use Transactions for all booking operations.
+* Follow PSR-12 coding standards.
+* Use environment variables for configuration.
+* Use CodeIgniter Migrations and Seeders.
+* Implement soft deletes where appropriate.
+* Log all critical errors and admin actions.
+
+## Frontend
+
+* Use Bootstrap 5 components.
+* Use jQuery + AJAX for dynamic interactions.
+* Do not reload the page unnecessarily.
+* Display validation errors inline.
+* Use modal dialogs for create/edit operations where appropriate.
+* Use FullCalendar for booking calendar visualization.
+
+## Code Quality
+
+* Write clean, readable, and maintainable code.
+* Avoid duplicated logic (DRY principle).
+* Use meaningful variable and method names.
+* Add PHPDoc comments for public methods.
+* Structure code for future expansion.
+
+## Deliverables
+
+Claude Code should generate:
+
+1. Complete CodeIgniter 4 project structure.
+2. Database migrations and seeders.
+3. Database schema.
+4. Models.
+5. Controllers.
+6. Services.
+7. Repositories.
+8. Bootstrap-based frontend.
+9. Admin dashboard.
+10. Guest booking pages.
+11. AJAX booking workflow.
+12. FullCalendar integration.
+13. Booking conflict detection.
+14. Concurrency-safe booking mechanism.
+15. Sample data for development.
+16. Installation guide (`README.md`).
+17. `.env.example`.
+18. Basic unit/feature tests for critical booking logic.
+
+**Goal:** Produce production-ready, extensible, and maintainable code with a strong focus on booking reliability, user experience, and clean architecture.

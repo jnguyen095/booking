@@ -1,0 +1,52 @@
+:root {
+    --pb-green: #1e9e5a;
+    --pb-green-dark: #157a45;
+    --pb-blue: #0d6efd;
+    --pb-navy: #0f2942;
+}
+
+body { font-family: 'Segoe UI', Roboto, -apple-system, sans-serif; color: #212529; }
+
+.site-navbar { background: linear-gradient(135deg, var(--pb-navy), var(--pb-green-dark)); }
+.site-navbar .nav-link { font-weight: 500; }
+.site-footer { background: var(--pb-navy); color: #fff; }
+.footer-link { color: rgba(255,255,255,.7); text-decoration: none; }
+.footer-link:hover { color: #fff; }
+
+.hero {
+    background: linear-gradient(135deg, rgba(15,41,66,.92), rgba(30,158,90,.85)), url('https://images.unsplash.com/photo-1595435742656-5272d0b3fa82?auto=format&fit=crop&w=1600&q=60') center/cover;
+    color: #fff;
+    padding: 5rem 0;
+}
+.hero h1 { font-weight: 800; }
+
+.court-card { border: none; border-radius: .9rem; overflow: hidden; box-shadow: 0 6px 20px rgba(15,41,66,.08); transition: transform .15s ease; height: 100%; }
+.court-card:hover { transform: translateY(-4px); }
+.court-card img { height: 190px; object-fit: cover; width: 100%; }
+
+.btn-brand { background: var(--pb-green); border-color: var(--pb-green); color: #fff; }
+.btn-brand:hover { background: var(--pb-green-dark); border-color: var(--pb-green-dark); color: #fff; }
+
+.step-badge { width: 32px; height: 32px; border-radius: 50%; background: var(--pb-green); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+
+.slot-grid { display: flex; flex-wrap: wrap; gap: .5rem; }
+.slot-btn {
+    border: 1px solid #dcdfe2; border-radius: .5rem; padding: .5rem .75rem; font-size: .85rem;
+    background: #fff; min-width: 92px; text-align: center; cursor: pointer; transition: all .1s ease;
+}
+.slot-btn .price { display:block; font-size: .72rem; color: #6c757d; }
+.slot-btn.available { border-color: var(--pb-green); color: var(--pb-green-dark); }
+.slot-btn.available:hover { background: #eafaf1; }
+.slot-btn.available.selected { background: var(--pb-green); color: #fff; }
+.slot-btn.available.selected .price { color: #eafaf1; }
+.slot-btn.booked { background: #f8d7da; color: #842029; border-color: #f5c2c7; cursor: not-allowed; }
+.slot-btn.maintenance { background: #e9ecef; color: #6c757d; border-color: #dee2e6; cursor: not-allowed; }
+.slot-btn.pending { background: #ffe5cc; color: #8a4b0a; border-color: #fd7e14; cursor: not-allowed; }
+.slot-btn.past { background: #f1f3f5; color: #adb5bd; border-color: #e9ecef; cursor: not-allowed; opacity: .6; text-decoration: line-through; }
+
+.legend-dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 4px; }
+
+.booking-steps .step { opacity: .4; }
+.booking-steps .step.active { opacity: 1; font-weight: 700; }
+
+#countdownBadge { font-variant-numeric: tabular-nums; }

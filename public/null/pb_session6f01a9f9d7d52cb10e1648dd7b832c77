@@ -1,0 +1,1 @@
+__ci_last_regenerate|i:1783058370;_ci_previous_url|s:33:"http://localhost:8080/admin/login";admin_id|s:1:"1";admin_username|s:5:"admin";admin_name|s:11:"Super Admin";admin_role|s:11:"super_admin";admin_can_override|b:1;isAdminLoggedIn|b:1;__ci_vars|a:1:{s:7:"success";s:3:"new";}success|s:26:"Welcome back, Super Admin!";
